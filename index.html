@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biologie H1–H15 · samenvatting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f1,#101411);--card:light-dark(#ffffff,#181e1a);--ink:light-dark(#18201b,#e6ece7);
+--mute:light-dark(#5d6b62,#98a69d);--line:light-dark(#dde5df,#2a332d);--leaf:light-dark(#2f7d4f,#6fd39a);
+--leafbg:light-dark(#e5f3ea,#1c3326);--warn:light-dark(#b4500f,#ffb37a);--warnbg:light-dark(#fff1e6,#3a2717);
+--star:light-dark(#c98a00,#ffd257);--starbg:light-dark(#fff7dd,#3a3214)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+header{max-width:860px;margin:0 auto;padding:40px 18px 8px}
+h1{font:800 clamp(32px,6vw,52px)/1.05 Fraunces,serif;margin:0 0 8px;letter-spacing:-.02em}
+h1 span{color:var(--leaf)}
+.sub{color:var(--mute);margin:0}
+.progress{margin-top:16px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
+.ptxt{font-size:13px;color:var(--mute);margin-top:6px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:860px;margin:0 auto;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:14px;white-space:nowrap}
+nav a b{color:var(--leaf)}
+nav a.star{background:var(--starbg);border-color:var(--star)}
+nav a.done{opacity:.45;text-decoration:line-through}
+main{max-width:860px;margin:0 auto;padding:20px 18px 80px;display:grid;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px clamp(18px,4vw,32px);box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card.star{border:2px solid var(--star)}
+h2{font:800 clamp(24px,4vw,32px)/1.15 Fraunces,serif;margin:0 0 12px}
+.kern{background:var(--leafbg);border-left:4px solid var(--leaf);padding:10px 14px;border-radius:10px;font-weight:500}
+.let{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:10px;margin-top:18px}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--leafbg);font-weight:700}
+tr:last-child td{border-bottom:0}
+pre{background:var(--leafbg);padding:12px 14px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.45}
+ul,ol{padding-left:22px}li{margin:3px 0}
+strong{color:light-dark(#0f3d24,#bff0d2)}
+.done{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--mute);cursor:pointer;user-select:none}
+.done input{width:18px;height:18px;accent-color:var(--leaf)}
+.card.isdone{opacity:.7}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 40px}
+</style>
+</head>
+<body>
+<header>
+<h1>Biologie <span>H1–H15</span></h1>
+<p class="sub">Biologie voor jou · 4–6 vwo. Per hoofdstuk: 🔑 de kern, de stof, ⚠️ waar het vaak misgaat. ⭐ = extra belangrijk.</p>
+<div class="progress"><i id="bar"></i></div>
+<div class="ptxt" id="ptxt">0 / 15 gehad</div>
+</header>
+<nav><div class="in">
+<a href="#h1" class=""><b>H1</b> De cel</a>
+<a href="#h2" class=""><b>H2</b> Voortplanting</a>
+<a href="#h3" class="star"><b>H3</b> Genetica</a>
+<a href="#h4" class=""><b>H4</b> Evolutie</a>
+<a href="#h5" class=""><b>H5</b> Ecologie</a>
+<a href="#h6" class=""><b>H6</b> Mens en milieu</a>
+<a href="#h7" class=""><b>H7</b> Regeling</a>
+<a href="#h8" class=""><b>H8</b> Waarneming en gedrag</a>
+<a href="#h9" class=""><b>H9</b> Stofwisseling</a>
+<a href="#h10" class="star"><b>H10</b> DNA</a>
+<a href="#h11" class=""><b>H11</b> Planten</a>
+<a href="#h12" class=""><b>H12</b> Vertering</a>
+<a href="#h13" class=""><b>H13</b> Transport</a>
+<a href="#h14" class=""><b>H14</b> Gaswisseling en uitscheiding</a>
+<a href="#h15" class=""><b>H15</b> Afweer</a>
+</div></nav>
+<main>
+<section id="h1" class="card "><h2 id="h1">H1 · De cel</h2>
+<p class="kern">🔑 Alles bestaat uit cellen, en stoffen gaan door membranen via diffusie, osmose of actief transport.</p>
+
+<p><strong>Organisatieniveaus:</strong> molecuul → organel → cel → weefsel → orgaan → organisme → populatie → ecosysteem → aarde</p>
+<p><strong>Organellen</strong></p>
+<table>
+<thead>
+<tr>
+<th>Organel</th>
+<th>Doet</th>
+<th>Alleen plant?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Celwand</td>
+<td>stevigheid</td>
+<td>🌱</td>
+</tr>
+<tr>
+<td>Vacuole (groot)</td>
+<td>stevigheid, opslag</td>
+<td>🌱</td>
+</tr>
+<tr>
+<td>Chloroplast</td>
+<td>fotosynthese</td>
+<td>🌱</td>
+</tr>
+<tr>
+<td>Mitochondrium</td>
+<td>verbranding → ATP</td>
+<td></td>
+</tr>
+<tr>
+<td>Ribosoom</td>
+<td>eiwit maken</td>
+<td></td>
+</tr>
+<tr>
+<td>RER / GER</td>
+<td>eiwittransport / vetten maken</td>
+<td></td>
+</tr>
+<tr>
+<td>Golgi</td>
+<td>eiwitten afwerken + verpakken</td>
+<td></td>
+</tr>
+<tr>
+<td>Lysosoom</td>
+<td>afbraak (enzymen)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Membraan</strong> = dubbele laag fosfolipiden (kop hydrofiel, staart hydrofoob) + eiwitten + cholesterol.</p>
+<p><strong>Transport</strong></p>
+<ul>
+<li><strong>Diffusie</strong>: hoog → laag, kost geen energie</li>
+<li><strong>Osmose</strong>: water door een membraan, naar de kant met <strong>meer opgeloste stof</strong></li>
+<li><strong>Actief transport</strong>: tegen het verval in, kost <strong>ATP</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Oplossing</th>
+<th>Dierlijke cel</th>
+<th>Plantencel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hypotoon</td>
+<td>zwelt → barst</td>
+<td>turgor ↑ (stevig)</td>
+</tr>
+<tr>
+<td>Isotoon</td>
+<td>blijft gelijk</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Hypertoon</td>
+<td>krimpt</td>
+<td>plasmolyse</td>
+</tr>
+</tbody>
+</table>
+<p class="let">⚠️ Osmose gaat <b>naar</b> de hoge osmotische waarde, niet ervandaan.</p>
+
+<label class="done"><input type="checkbox" data-k="h1"> Gehad ✓</label></section>
+<section id="h2" class="card "><h2 id="h2">H2 · Voortplanting</h2>
+<p class="kern">🔑 Mitose maakt kopieën, meiose maakt geslachtscellen, en hormonen regelen de cyclus.</p>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Mitose</th>
+<th>Meiose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Doel</td>
+<td>groei, herstel</td>
+<td>geslachtscellen</td>
+</tr>
+<tr>
+<td>Resultaat</td>
+<td>2 identieke cellen (2n)</td>
+<td>4 verschillende cellen (n)</td>
+</tr>
+<tr>
+<td>Mens</td>
+<td>46 → 46</td>
+<td>46 → 23</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Celcyclus:</strong> G1 (groei) → <strong>S (DNA kopiëren)</strong> → G2 → M (deling)</p>
+<p><strong>Hormonen van de cyclus</strong></p>
+<table>
+<thead>
+<tr>
+<th>Hormoon</th>
+<th>Van</th>
+<th>Doet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FSH</td>
+<td>hypofyse</td>
+<td>follikel rijpt</td>
+</tr>
+<tr>
+<td>LH</td>
+<td>hypofyse</td>
+<td><strong>piek → ovulatie (dag 14)</strong></td>
+</tr>
+<tr>
+<td>Oestrogeen</td>
+<td>follikel</td>
+<td>slijmvlies opbouwen</td>
+</tr>
+<tr>
+<td>Progesteron</td>
+<td>geel lichaam</td>
+<td>slijmvlies vasthouden</td>
+</tr>
+<tr>
+<td>HCG</td>
+<td>embryo/placenta</td>
+<td>houdt het geel lichaam in stand (zwangerschapstest!)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ontwikkeling:</strong> zygote → morula → blastula → embryo → (8 weken) foetus</p>
+<p><strong>SE-stof:</strong> soa's, anticonceptie (pil = geen ovulatie, condoom = ook tegen soa), ivf/ICSI</p>
+<p class="let">⚠️ Geen bevruchting → geel lichaam verdwijnt → progesteron ↓ → menstruatie.</p>
+
+<label class="done"><input type="checkbox" data-k="h2"> Gehad ✓</label></section>
+<section id="h3" class="card star"><h2 id="h3">H3 · Genetica ⭐</h2>
+<p class="kern">🔑 Fenotype = genotype + milieu. Kruisingen reken je uit met een kruisingsschema.</p>
+
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Betekenis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Homozygoot</td>
+<td>AA of aa</td>
+</tr>
+<tr>
+<td>Heterozygoot</td>
+<td>Aa</td>
+</tr>
+<tr>
+<td>Dominant</td>
+<td>zichtbaar met 1 allel</td>
+</tr>
+<tr>
+<td>Recessief</td>
+<td>alleen zichtbaar als aa</td>
+</tr>
+<tr>
+<td>Intermediair</td>
+<td>mengvorm (rood + wit = roze)</td>
+</tr>
+<tr>
+<td>Codominant</td>
+<td>allebei zichtbaar (bloedgroep AB)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Vaste verhoudingen</strong></p>
+<ul>
+<li>Aa × Aa → <strong>3 : 1</strong> (genotypen 1 : 2 : 1)</li>
+<li>Aa × aa → <strong>1 : 1</strong></li>
+<li>AaBb × AaBb → <strong>9 : 3 : 3 : 1</strong></li>
+<li>Letaal (AA sterft) → <strong>2 : 1</strong></li>
+</ul>
+<p><strong>Snelle trucs</strong></p>
+<ul>
+<li>👪 Twee gelijke ouders krijgen een afwijkend kind → ouders zijn <strong>Aa</strong>, kind is <strong>aa</strong></li>
+<li>✖️ Twee genen? Kans per gen uitrekenen en <strong>vermenigvuldigen</strong></li>
+<li>♂️ X-chromosomaal: man heeft maar 1 allel → vaker ziek. Zieke zoon heeft Xᵃ van de <strong>moeder</strong></li>
+<li>🔗 Gekoppelde genen = op 1 chromosoom → erven samen over, tenzij er crossing-over is</li>
+<li>🧬 Mitochondriaal DNA komt alleen van de <strong>moeder</strong></li>
+</ul>
+<p><strong>Bloedgroepen:</strong> Iᴬ en Iᴮ zijn codominant, i is recessief. ii = bloedgroep 0.</p>
+<p class="let">⚠️ "Kans op een zieke zoon" ≠ "kans dat een zoon ziek is". Lees goed wat er gevraagd wordt!</p>
+
+<label class="done"><input type="checkbox" data-k="h3"> Gehad ✓</label></section>
+<section id="h4" class="card "><h2 id="h4">H4 · Evolutie</h2>
+<p class="kern">🔑 Variatie + selectie + isolatie = nieuwe soort.</p>
+
+<p><strong>Ontstaan van leven:</strong> oersoep (geen O₂) → anaerobe bacteriën → fotosynthese → O₂ in de lucht → aerobe bacteriën → eukaryoten</p>
+<p><strong>Endosymbiose:</strong> bacterie → mitochondrium, cyanobacterie → chloroplast</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Prokaryoot</th>
+<th>Eukaryoot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kern</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Voorbeelden</td>
+<td>bacterie, archaea</td>
+<td>plant, dier, schimmel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hardy-Weinberg</strong> (BiNaS 93D3): p + q = 1 en p² + 2pq + q² = 1</p>
+<p>➡️ Begin altijd bij <strong>q² = % aa</strong>, neem de wortel en reken daarna de rest uit.</p>
+<p><strong>Wat de allelfrequenties verandert:</strong> selectie, mutatie, <strong>genetic drift</strong> (flessenhals, founder effect)</p>
+<p><strong>Soortvorming:</strong> allopatrisch (door een barrière) of sympatrisch (zonder barrière)</p>
+<table>
+<thead>
+<tr>
+<th>Homoloog</th>
+<th>Analoog</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>zelfde bouw, verwant</td>
+<td>zelfde functie, niet verwant</td>
+</tr>
+<tr>
+<td>arm mens = vleugel vleermuis</td>
+<td>vleugel vogel = vleugel insect</td>
+</tr>
+</tbody>
+</table>
+<p class="let">⚠️ Een individu evolueert niet, een <b>populatie</b> wel.</p>
+
+<label class="done"><input type="checkbox" data-k="h4"> Gehad ✓</label></section>
+<section id="h5" class="card "><h2 id="h5">H5 · Ecologie</h2>
+<p class="kern">🔑 Organismen en hun omgeving beïnvloeden elkaar. Energie stroomt door, stoffen gaan rond.</p>
+
+<ul>
+<li><strong>Biotisch</strong> = levend (predatie, concurrentie), <strong>abiotisch</strong> = levenloos (licht, temperatuur, pH)</li>
+<li><strong>Beperkende factor</strong> = de factor die bepaalt hoeveel individuen er kunnen leven</li>
+<li><strong>Niche</strong> = de rol van een soort</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Symbiose</th>
+<th>Soort A</th>
+<th>Soort B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutualisme</td>
+<td>➕</td>
+<td>➕</td>
+</tr>
+<tr>
+<td>Commensalisme</td>
+<td>➕</td>
+<td>⚪</td>
+</tr>
+<tr>
+<td>Parasitisme</td>
+<td>➕</td>
+<td>➖</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Groeicurves:</strong> S-curve (bereikt de draagkracht) · J-curve (blijft groeien → plaag)</p>
+<p><strong>Energie:</strong> producent → consument 1 → consument 2. Elke stap gaat energie verloren (warmte, feces, dood materiaal).</p>
+<ul>
+<li><strong>BPP</strong> = alles uit fotosynthese</li>
+<li><strong>NPP</strong> = BPP − dissimilatie van de producenten</li>
+</ul>
+<p><strong>Successie:</strong> pionier (kaal, weinig soorten) → climax (bos, veel soorten, gesloten kringloop)</p>
+<p class="let">⚠️ De pijl in een voedselketen wijst <b>naar de eter</b>.</p>
+
+<label class="done"><input type="checkbox" data-k="h5"> Gehad ✓</label></section>
+<section id="h6" class="card "><h2 id="h6">H6 · Mens en milieu</h2>
+<p class="kern">🔑 Kringlopen van C en N, en wat de mens daarin verstoort.</p>
+
+<p><strong>Stikstofkringloop (BiNaS 93G)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Proces</th>
+<th>Wat</th>
+<th>Zuurstof?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ammonificatie</td>
+<td>eiwit → NH₃</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Nitrificatie</td>
+<td>NH₄⁺ → NO₃⁻</td>
+<td><strong>aeroob</strong></td>
+</tr>
+<tr>
+<td>Denitrificatie</td>
+<td>NO₃⁻ → N₂</td>
+<td><strong>anaeroob</strong></td>
+</tr>
+<tr>
+<td>Stikstofbinding</td>
+<td>N₂ → NH₄⁺</td>
+<td>vlinderbloemigen</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Eutrofiëring</strong> 🌊: mest → algengroei → algen sterven → reducenten verbruiken O₂ → vissen sterven</p>
+<p><strong>Broeikasgassen:</strong> CO₂, CH₄ (koeien), N₂O (mest)</p>
+<p class="let">⚠️ Pesticiden: <b>accumulatie</b>. De concentratie stijgt in elke schakel van de voedselketen.</p>
+
+<label class="done"><input type="checkbox" data-k="h6"> Gehad ✓</label></section>
+<section id="h7" class="card "><h2 id="h7">H7 · Regeling</h2>
+<p class="kern">🔑 Hormonen werken traag via het bloed, zenuwen werken snel via impulsen.</p>
+
+<table>
+<thead>
+<tr>
+<th>Hormoon</th>
+<th>Klier</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Insuline</strong></td>
+<td>alvleesklier</td>
+<td>glucose ⬇️</td>
+</tr>
+<tr>
+<td><strong>Glucagon</strong></td>
+<td>alvleesklier</td>
+<td>glucose ⬆️</td>
+</tr>
+<tr>
+<td>ADH</td>
+<td>hypofyse</td>
+<td>water terug in de nier</td>
+</tr>
+<tr>
+<td>Adrenaline</td>
+<td>bijniermerg</td>
+<td>stress, snel</td>
+</tr>
+<tr>
+<td>Thyroxine</td>
+<td>schildklier</td>
+<td>stofwisseling ⬆️</td>
+</tr>
+<tr>
+<td>Cortisol</td>
+<td>bijnierschors</td>
+<td>glucose ⬆️, afweer ⬇️</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Negatieve terugkoppeling:</strong> te veel van iets → het proces remt zichzelf</p>
+<p><strong>Neuronen:</strong> sensorisch (zintuig → CZS) · schakel (in het CZS) · motorisch (CZS → spier)</p>
+<p><strong>Reflexboog:</strong> receptor → sensorisch → schakel (ruggenmerg) → motorisch → spier. De grote hersenen doen niet mee!</p>
+<p><strong>Actiepotentiaal</strong></p>
+<ol>
+<li>Rust: <strong>−70 mV</strong></li>
+<li>Drempel <strong>−50 mV</strong> → Na⁺ stroomt <strong>in</strong> (depolarisatie)</li>
+<li>K⁺ stroomt <strong>uit</strong> (repolarisatie)</li>
+<li>
+<p>Even onder −70 (hyperpolarisatie)</p>
+</li>
+<li>
+<p>Sterkere prikkel = <strong>hogere frequentie</strong>, niet een sterkere impuls</p>
+</li>
+<li>Myeline → impuls springt → sneller</li>
+<li><strong>Synaps:</strong> neurotransmitter → receptor. EPSP = stimuleert, IPSP = remt.</li>
+<li><strong>Autonoom:</strong> orthosympatisch = actie (hartslag ⬆️), parasympatisch = rust (vertering ⬆️)</li>
+</ol>
+<p class="let">⚠️ Een impuls is <b>alles-of-niets</b>.</p>
+
+<label class="done"><input type="checkbox" data-k="h7"> Gehad ✓</label></section>
+<section id="h8" class="card "><h2 id="h8">H8 · Waarneming en gedrag (SE!)</h2>
+<p class="kern">🔑 Het oog vangt licht op, en gedrag is deels aangeboren en deels geleerd.</p>
+
+<p><strong>Oog:</strong> licht → hoornvlies → pupil → lens → glasachtig lichaam → netvlies</p>
+<table>
+<thead>
+<tr>
+<th>Accommodatie</th>
+<th>Spieren</th>
+<th>Lens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ver kijken</td>
+<td>ontspannen</td>
+<td><strong>plat</strong></td>
+</tr>
+<tr>
+<td>Dichtbij</td>
+<td>aangespannen</td>
+<td><strong>bol</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Staafjes</th>
+<th>Kegeltjes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>zwart-wit</td>
+<td>kleur + detail</td>
+</tr>
+<tr>
+<td>gevoelig (schemer)</td>
+<td>minder gevoelig</td>
+</tr>
+<tr>
+<td>buiten de gele vlek</td>
+<td>in de gele vlek</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Bijziend → holle (−) lens · Verziend → bolle (+) lens</li>
+<li><strong>Sleutelprikkel</strong> → vaste reactie · <strong>supranormale prikkel</strong> = sterker dan echt</li>
+<li><strong>Leren:</strong> gewenning, inprenting, imitatie, klassiek conditioneren (Pavlov), operant conditioneren (beloning), inzicht</li>
+<li><strong>Sociaal:</strong> rangorde, territorium, conflictgedrag (overspronggedrag)</li>
+</ul>
+<p class="let">⚠️ De blinde vlek heeft <b>geen</b> receptoren.</p>
+
+<label class="done"><input type="checkbox" data-k="h8"> Gehad ✓</label></section>
+<section id="h9" class="card "><h2 id="h9">H9 · Stofwisseling</h2>
+<p class="kern">🔑 Enzymen versnellen reacties. Fotosynthese bouwt op, verbranding breekt af.</p>
+
+<p><strong>Enzymen:</strong> verlagen de activeringsenergie, zijn specifiek, en boven het optimum <strong>denatureren</strong> ze (onomkeerbaar).</p>
+<p><strong>Fotosynthese:</strong> 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂</p>
+<table>
+<thead>
+<tr>
+<th>Lichtreactie</th>
+<th>Donkerreactie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>water splitsen → <strong>O₂</strong></td>
+<td>CO₂ → glucose</td>
+</tr>
+<tr>
+<td>maakt ATP + NADPH</td>
+<td>gebruikt ATP + NADPH</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Verbranding</th>
+<th>Waar</th>
+<th>ATP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glycolyse</td>
+<td>cytoplasma</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Citroenzuurcyclus</td>
+<td>mitochondrium</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Oxidatieve fosforylering</td>
+<td>binnenmembraan</td>
+<td>~34</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gisting</strong> (zonder O₂): alleen glycolyse → <strong>2 ATP</strong> → alcohol of melkzuur</p>
+<p class="let">⚠️ De O₂ uit fotosynthese komt uit <b>water</b>, niet uit CO₂.</p>
+
+<label class="done"><input type="checkbox" data-k="h9"> Gehad ✓</label></section>
+<section id="h10" class="card star"><h2 id="h10">H10 · DNA ⭐</h2>
+<p class="kern">🔑 DNA → mRNA → eiwit.</p>
+
+<ul>
+<li><strong>Replicatie:</strong> helicase opent → DNA-polymerase bouwt 5'→3' → Okazaki-fragmenten aan de volgende streng → ligase plakt</li>
+<li><strong>Transcriptie (kern):</strong> RNA-polymerase leest de matrijsstreng → pre-mRNA → <strong>introns eruit</strong> (splicing) → mRNA</li>
+<li><strong>Translatie (ribosoom):</strong> codon (mRNA) ↔ anticodon (tRNA)</li>
+</ul>
+<p><strong>Rekentrucs</strong></p>
+<ul>
+<li>Aantal aminozuren = nucleotiden ÷ 3 <strong>− 1</strong> (stopcodon)</li>
+<li>Start op de <strong>matrijs</strong> (3'→5') = <strong>TAC</strong>, op de <strong>coderende</strong> streng = <strong>ATG</strong></li>
+<li>tRNA-anticodon = de DNA-matrijs met <strong>U in plaats van T</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Mutatie</th>
+<th>Gevolg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Substitutie</td>
+<td>1 aminozuur anders (of niets)</td>
+</tr>
+<tr>
+<td>Insertie/deletie</td>
+<td><strong>leesraamverschuiving</strong> → alles erna fout</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Genregulatie:</strong> operon (prokaryoot: repressor blokkeert), methylering (gen uit), RNAi</p>
+<p><strong>Kanker:</strong> oncogen (gaspedaal vast) + tumorsuppressorgen kapot (rem weg)</p>
+<p class="let">⚠️ RNA heeft <b>U</b> in plaats van T, en <b>ribose</b> in plaats van desoxyribose.</p>
+
+<label class="done"><input type="checkbox" data-k="h10"> Gehad ✓</label></section>
+<section id="h11" class="card "><h2 id="h11">H11 · Planten</h2>
+<p class="kern">🔑 Water gaat omhoog door houtvaten, suiker gaat rond door bastvaten.</p>
+
+<table>
+<thead>
+<tr>
+<th>Houtvaten</th>
+<th>Bastvaten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>water + zouten</td>
+<td>sacharose</td>
+</tr>
+<tr>
+<td>omhoog</td>
+<td>alle kanten op</td>
+</tr>
+<tr>
+<td>binnen / bovenkant blad</td>
+<td>buiten / onderkant blad</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Water omhoog:</strong> worteldruk + capillaire werking + <strong>verdamping</strong> (die is het belangrijkst)</li>
+<li><strong>Huidmondjes:</strong> open = CO₂ erin maar water eruit. Dicht = water sparen, maar geen fotosynthese.</li>
+<li><strong>Fotosynthese meten:</strong> bruto = netto (licht) + dissimilatie (donker)</li>
+<li><strong>Auxine:</strong> licht breekt het af → schaduwkant groeit → plant buigt naar het licht</li>
+</ul>
+<p class="let">⚠️ Bestuiving ≠ bevruchting.</p>
+
+<label class="done"><input type="checkbox" data-k="h11"> Gehad ✓</label></section>
+<section id="h12" class="card "><h2 id="h12">H12 · Vertering</h2>
+<p class="kern">🔑 Grote moleculen worden klein gemaakt, zodat ze opgenomen kunnen worden.</p>
+
+<table>
+<thead>
+<tr>
+<th>Waar</th>
+<th>Enzym</th>
+<th>Wat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>👄 Mond</td>
+<td>amylase</td>
+<td>zetmeel → maltose</td>
+</tr>
+<tr>
+<td>🫃 Maag</td>
+<td>pepsine (pH 2)</td>
+<td>eiwit → polypeptiden</td>
+</tr>
+<tr>
+<td>Twaalfvingerige darm</td>
+<td><strong>gal</strong></td>
+<td>vet emulgeren (<strong>geen enzym!</strong>)</td>
+</tr>
+<tr>
+<td>Twaalfvingerige darm</td>
+<td>alvleessap: trypsine, lipase, amylase</td>
+<td>alles</td>
+</tr>
+<tr>
+<td>Dunne darm</td>
+<td>darmsap: maltase, lactase…</td>
+<td>→ monomeren</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Opname:</strong> dunne darm (darmvlokken = groot oppervlak)</li>
+<li>Suikers en aminozuren → <strong>poortader → lever</strong>, vetten → <strong>lymfe</strong></li>
+<li><strong>Dikke darm:</strong> water + vitamine K</li>
+</ul>
+<p class="let">⚠️ Gal is <b>geen</b> enzym.</p>
+
+<label class="done"><input type="checkbox" data-k="h12"> Gehad ✓</label></section>
+<section id="h13" class="card "><h2 id="h13">H13 · Transport</h2>
+<p class="kern">🔑 Het hart pompt bloed door een kleine (longen) en een grote (lichaam) kringloop.</p>
+
+<p><strong>Bloed:</strong> rode bloedcellen (O₂, geen kern) · witte bloedcellen (afweer) · bloedplaatjes (stolling) · plasma</p>
+<p><strong>Stolling:</strong> protrombine → trombine → fibrinogeen → <strong>fibrine</strong> (netje)</p>
+<ul>
+<li><strong>Klein:</strong> rechterkamer → longslagader → longen → longader → linkerboezem</li>
+<li><strong>Groot:</strong> linkerkamer → aorta → lichaam → holle ader → rechterboezem</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Hartcyclus</th>
+<th>Hartkleppen</th>
+<th>Halvemaanvormige kleppen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boezems trekken samen</td>
+<td>open</td>
+<td>dicht</td>
+</tr>
+<tr>
+<td>Kamers trekken samen</td>
+<td><strong>dicht</strong></td>
+<td><strong>open</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bloedvaten:</strong> slagader (dikke wand, hoge druk) · haarvat (1 cellaag, <strong>langzaamst</strong>) · ader (kleppen, lage druk)</p>
+<p><strong>Weefselvocht:</strong> begin haarvat: bloeddruk &gt; colloïd-osmotische druk → vocht eruit. Eind haarvat: andersom → vocht terug.</p>
+<p class="let">⚠️ De <b>longslagader</b> heeft zuurstofarm bloed, de <b>longader</b> zuurstofrijk.</p>
+
+<label class="done"><input type="checkbox" data-k="h13"> Gehad ✓</label></section>
+<section id="h14" class="card "><h2 id="h14">H14 · Gaswisseling en uitscheiding</h2>
+<p class="kern">🔑 Longen voor gassen, lever voor ontgifting, nieren voor urine.</p>
+
+<ul>
+<li><strong>Longen:</strong> gaswisseling in de longblaasjes door diffusie</li>
+<li><strong>Wet van Fick:</strong> sneller bij groter oppervlak, kleinere afstand en groter concentratieverschil</li>
+<li><strong>Bohreffect:</strong> meer CO₂ / hogere temperatuur → Hb laat O₂ los</li>
+<li><strong>Ademhaling:</strong> inademen = middenrif plat + ribben omhoog → druk ⬇️ → lucht erin. Regeling via <strong>CO₂</strong> (chemoreceptoren)</li>
+<li><strong>Lever:</strong> gal maken, glycogeen opslaan, <strong>ureum</strong> maken (desaminering), ontgiften</li>
+</ul>
+<p><strong>Nier</strong></p>
+<ol>
+<li>Glomerulus → <strong>ultrafiltratie</strong> → voorurine</li>
+<li>Nierbuisje → <strong>terugresorptie</strong> van glucose, zouten en water</li>
+<li>Verzamelbuis → <strong>ADH</strong> bepaalt hoeveel water er terug gaat</li>
+</ol>
+<p><strong>Huid:</strong> warm → vaten wijd + zweten. Koud → vaten nauw + rillen.</p>
+<p class="let">⚠️ Glucose in de urine = nierbuisje kan niet alles terugresorberen (diabetes).</p>
+
+<label class="done"><input type="checkbox" data-k="h14"> Gehad ✓</label></section>
+<section id="h15" class="card "><h2 id="h15">H15 · Afweer</h2>
+<p class="kern">🔑 Drie linies: barrière → snel en algemeen → langzaam en specifiek, met geheugen.</p>
+
+<table>
+<thead>
+<tr>
+<th>Linie</th>
+<th>Wat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>huid, slijm, maagzuur</td>
+</tr>
+<tr>
+<td>2 (aangeboren)</td>
+<td>fagocyten, mestcellen (histamine → ontsteking)</td>
+</tr>
+<tr>
+<td>3 (verworven)</td>
+<td>B- en T-cellen</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verworven afweer</strong></p>
+<pre><code>APC (macrofaag) → T-helpercel
+                    ├→ cytotoxische T-cel → doodt geïnfecteerde cellen
+                    └→ B-cel → plasmacel → antistoffen
+                         └→ geheugencellen
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Actief</th>
+<th>Passief</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vaccin / infectie</td>
+<td>antistoffen ingespoten</td>
+</tr>
+<tr>
+<td>zelf geheugen</td>
+<td>geen geheugen</td>
+</tr>
+<tr>
+<td>lang</td>
+<td>kort</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Groep</th>
+<th>Antigeen</th>
+<th>Antistof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>A</td>
+<td>anti-B</td>
+</tr>
+<tr>
+<td>B</td>
+<td>B</td>
+<td>anti-A</td>
+</tr>
+<tr>
+<td>AB</td>
+<td>A + B</td>
+<td>geen → universele <strong>ontvanger</strong></td>
+</tr>
+<tr>
+<td>0</td>
+<td>geen</td>
+<td>anti-A + anti-B → universele <strong>donor</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resus:</strong> Rh⁻ moeder + Rh⁺ kind → gevaar bij het <strong>2e</strong> kind</p>
+<p class="let">⚠️ Antibiotica werken <b>niet</b> tegen virussen.</p><label class="done"><input type="checkbox" data-k="h15"> Gehad ✓</label></section>
+</main>
+<footer>Lees → dek af → zeg op. Succes! 🍀</footer>
+<script>
+const boxes=[...document.querySelectorAll('.done input')];
+let st={};try{st=JSON.parse(localStorage.getItem('bio-done')||'{}')}catch(e){}
+function upd(){let n=0;boxes.forEach(b=>{const on=!!st[b.dataset.k];b.checked=on;b.closest('.card').classList.toggle('isdone',on);
+document.querySelector('nav a[href="#'+b.dataset.k+'"]').classList.toggle('done',on);if(on)n++});
+document.getElementById('bar').style.width=(n/boxes.length*100)+'%';document.getElementById('ptxt').textContent=n+' / '+boxes.length+' gehad'}
+boxes.forEach(b=>b.addEventListener('change',()=>{st[b.dataset.k]=b.checked;try{localStorage.setItem('bio-done',JSON.stringify(st))}catch(e){}upd()}));
+upd();
+</script>
+</body>
+</html>
